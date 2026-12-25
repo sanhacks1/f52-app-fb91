@@ -1,0 +1,8 @@
+on: push
+permissions: { contents: write }
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: gh api -X PUT repos/$GITHUB_REPOSITORY/contents/stamp.txt -f message=stamp -f content=b2sK
